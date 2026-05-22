@@ -52,7 +52,7 @@ export default function ResumeOptimizer() {
 
       <div style={styles.workspace}>
         {/* Input box */}
-        <div style={styles.inputCard} className="glass-card">
+        <div style={styles.inputCard} className="glass-card gradient-border-glow">
           <form onSubmit={handleOptimize} style={styles.form}>
             <div className="form-group" style={{ margin: 0 }}>
               <label className="form-label">Enter raw task bullet point</label>
@@ -76,9 +76,9 @@ export default function ResumeOptimizer() {
 
         {/* Loading placeholder */}
         {loading && (
-          <div style={styles.loadingCard} className="glass-card anim-pulse">
-            <RefreshCw size={24} className="spin" color="var(--color-secondary)" />
-            <div style={{ fontSize: '0.88rem', fontWeight: '600', color: 'var(--text-secondary)' }}>
+          <div style={styles.loadingCard} className="glass-card anim-pulse gradient-border-glow">
+            <RefreshCw size={24} className="spin" color="var(--color-accent)" />
+            <div style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-primary)' }}>
               Restructuring text layers...
             </div>
           </div>
@@ -89,52 +89,61 @@ export default function ResumeOptimizer() {
           <div style={styles.resultsGrid} className="anim-fade-in">
             
             {/* Standard Polished */}
-            <div style={styles.resultCard} className="glass-card">
+            <div style={{ ...styles.resultCard, borderLeft: '5px solid var(--text-muted)' }} className="glass-card result-common">
               <div style={styles.resultHeader}>
                 <div style={styles.badgeLabel}>
                   <Gauge size={14} color="var(--text-muted)" />
-                  <span>Standard Polished</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>Tier 1: Polished (Common)</span>
                 </div>
-                <button 
-                  onClick={() => handleCopy(results.standard, 'std')} 
-                  style={styles.copyBtn}
-                >
-                  {copiedId === 'std' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
-                </button>
+                <div style={styles.cardActions}>
+                  <button 
+                    onClick={() => handleCopy(results.standard, 'std')} 
+                    style={styles.copyBtn}
+                    className="copy-click-btn"
+                  >
+                    {copiedId === 'std' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
+                  </button>
+                </div>
               </div>
               <p style={styles.resultText}>{results.standard}</p>
             </div>
 
             {/* Action Verb Focused */}
-            <div style={{ ...styles.resultCard, borderLeft: '4px solid var(--color-primary)' }} className="glass-card">
+            <div style={{ ...styles.resultCard, borderLeft: '5px solid var(--color-primary)', boxShadow: '0 0 20px hsla(var(--primary-hue), 90%, 58%, 0.05)' }} className="glass-card result-rare">
               <div style={styles.resultHeader}>
                 <div style={styles.badgeLabel}>
-                  <Flame size={14} color="var(--color-primary)" />
-                  <span style={{ color: 'var(--color-primary)', fontWeight: '700' }}>Active Action-Verb</span>
+                  <Flame size={14} color="var(--color-primary)" style={{ filter: 'drop-shadow(0 0 3px var(--color-primary-glow))' }} />
+                  <span style={{ color: 'var(--color-primary)', fontWeight: '800' }}>Tier 2: Active Action-Verb (Rare)</span>
                 </div>
-                <button 
-                  onClick={() => handleCopy(results.actionVerb, 'verb')} 
-                  style={styles.copyBtn}
-                >
-                  {copiedId === 'verb' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
-                </button>
+                <div style={styles.cardActions}>
+                  <button 
+                    onClick={() => handleCopy(results.actionVerb, 'verb')} 
+                    style={styles.copyBtn}
+                    className="copy-click-btn"
+                  >
+                    {copiedId === 'verb' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
+                  </button>
+                </div>
               </div>
               <p style={styles.resultText}>{results.actionVerb}</p>
             </div>
 
             {/* Quantified Metrics */}
-            <div style={{ ...styles.resultCard, borderLeft: '4px solid var(--color-secondary)' }} className="glass-card">
+            <div style={{ ...styles.resultCard, borderLeft: '5px solid var(--color-warning)', boxShadow: '0 0 25px hsla(38, 96%, 48%, 0.06)' }} className="glass-card result-legendary">
               <div style={styles.resultHeader}>
                 <div style={styles.badgeLabel}>
-                  <Award size={14} color="var(--color-secondary)" />
-                  <span style={{ color: 'var(--color-secondary)', fontWeight: '700' }}>Metrics & Quantified Impact</span>
+                  <Award size={14} color="var(--color-warning)" style={{ filter: 'drop-shadow(0 0 3px var(--color-warning))' }} />
+                  <span style={{ color: 'var(--color-warning)', fontWeight: '800' }}>Tier 3: Quantified Impact (Legendary)</span>
                 </div>
-                <button 
-                  onClick={() => handleCopy(results.metricsQuantified, 'metrics')} 
-                  style={styles.copyBtn}
-                >
-                  {copiedId === 'metrics' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
-                </button>
+                <div style={styles.cardActions}>
+                  <button 
+                    onClick={() => handleCopy(results.metricsQuantified, 'metrics')} 
+                    style={styles.copyBtn}
+                    className="copy-click-btn"
+                  >
+                    {copiedId === 'metrics' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
+                  </button>
+                </div>
               </div>
               <p style={styles.resultText}>{results.metricsQuantified}</p>
             </div>
@@ -169,6 +178,7 @@ const styles = {
   subtitle: {
     color: 'var(--text-secondary)',
     lineHeight: '1.65',
+    fontWeight: '500',
   },
   workspace: {
     display: 'flex',
@@ -184,7 +194,7 @@ const styles = {
     gap: '20px',
   },
   submitBtn: {
-    padding: '12px 20px',
+    padding: '12px 24px',
     fontWeight: '700',
     alignSelf: 'flex-start',
   },
@@ -201,11 +211,11 @@ const styles = {
     gap: '20px',
   },
   resultCard: {
-    padding: '20px 24px',
+    padding: '22px 26px',
     background: 'var(--glass-bg)',
     display: 'flex',
     flexDirection: 'column',
-    gap: '12px',
+    gap: '14px',
   },
   resultHeader: {
     display: 'flex',
@@ -216,28 +226,60 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
-    fontSize: '0.78rem',
-    fontWeight: '700',
+    fontSize: '0.8rem',
+    fontWeight: '800',
     textTransform: 'uppercase',
-    color: 'var(--text-muted)',
-    letterSpacing: '0.05em',
+    letterSpacing: '0.06em',
+  },
+  cardActions: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
   },
   copyBtn: {
-    background: 'none',
-    border: 'none',
-    color: 'var(--text-muted)',
+    background: 'var(--bg-tertiary)',
+    border: '1px solid var(--glass-border)',
+    color: 'var(--text-secondary)',
     cursor: 'pointer',
-    padding: '4px',
-    borderRadius: '4px',
+    width: '28px',
+    height: '28px',
+    borderRadius: '8px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    transition: 'all 0.3s ease',
+    transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
   },
   resultText: {
-    fontSize: '0.88rem',
+    fontSize: '0.9rem',
     color: 'var(--text-primary)',
-    lineHeight: '1.55',
-    fontWeight: '500',
+    lineHeight: '1.6',
+    fontWeight: '600',
   }
 };
+
+// Inject game-rarity highlight styles
+if (typeof document !== 'undefined') {
+  const style = document.createElement('style');
+  style.innerHTML = `
+    .result-common:hover {
+      border-color: var(--text-muted) !important;
+      box-shadow: var(--shadow-md) !important;
+    }
+    .result-rare:hover {
+      border-color: var(--color-primary) !important;
+      box-shadow: 0 0 25px hsla(var(--primary-hue), 90%, 58%, 0.15) !important;
+    }
+    .result-legendary:hover {
+      border-color: var(--color-warning) !important;
+      box-shadow: 0 0 30px hsla(38, 96%, 48%, 0.18) !important;
+    }
+    
+    .copy-click-btn:hover {
+      transform: scale(1.15) !important;
+      background: var(--color-primary-glow) !important;
+      color: var(--color-primary) !important;
+      border-color: hsla(var(--primary-hue), 90%, 58%, 0.2) !important;
+    }
+  `;
+  document.head.appendChild(style);
+}

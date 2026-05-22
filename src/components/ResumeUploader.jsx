@@ -4,8 +4,6 @@ import {
   FileText, 
   Sparkles, 
   AlertCircle, 
-  CheckCircle, 
-  Plus, 
   Text,
   FileUp,
   Briefcase,
@@ -98,7 +96,6 @@ export default function ResumeUploader({ onAnalysisComplete }) {
       
       try {
         resumeText = await parsePdf(file, (progress) => {
-          // Sync parse progress
           setParseProgress(Math.max(5, progress));
         });
       } catch (err) {
@@ -109,7 +106,6 @@ export default function ResumeUploader({ onAnalysisComplete }) {
       }
     }
 
-    // Call parsing success callback
     onAnalysisComplete(resumeText, jobDescription);
     setParsing(false);
   };
@@ -124,7 +120,7 @@ export default function ResumeUploader({ onAnalysisComplete }) {
       </div>
 
       <div style={styles.workspace}>
-        <div style={styles.formPanel} className="glass-card">
+        <div style={styles.formPanel} className="glass-card gradient-border-glow">
           <form onSubmit={triggerAnalysis} style={styles.form}>
             
             {/* Toggle Modes */}
@@ -156,8 +152,8 @@ export default function ResumeUploader({ onAnalysisComplete }) {
             </div>
 
             {error && (
-              <div style={styles.errorBox}>
-                <AlertCircle size={16} color="#ef4444" style={{ flexShrink: 0 }} />
+              <div style={styles.errorBox} className="anim-fade-in">
+                <AlertCircle size={16} color="var(--color-danger)" style={{ flexShrink: 0 }} />
                 <span style={styles.errorText}>{error}</span>
               </div>
             )}
@@ -168,12 +164,14 @@ export default function ResumeUploader({ onAnalysisComplete }) {
                 style={{
                   ...styles.dropzone,
                   borderColor: dragActive ? 'var(--color-primary)' : 'var(--glass-border)',
-                  background: dragActive ? 'var(--color-primary-glow)' : 'rgba(0,0,0,0.1)'
+                  background: dragActive ? 'var(--color-primary-glow)' : 'rgba(0,0,0,0.02)',
+                  boxShadow: dragActive ? 'var(--shadow-glow)' : 'none'
                 }}
                 onDragEnter={handleDrag}
                 onDragOver={handleDrag}
                 onDragLeave={handleDrag}
                 onDrop={handleDrop}
+                className="drop-container"
               >
                 <input
                   ref={fileInputRef}
@@ -184,9 +182,9 @@ export default function ResumeUploader({ onAnalysisComplete }) {
                 />
                 
                 {file ? (
-                  <div style={styles.fileSelected}>
+                  <div style={styles.fileSelected} className="anim-fade-in">
                     <div style={styles.fileIconContainer}>
-                      <FileText size={32} color="var(--color-success)" />
+                      <FileText size={32} color="var(--color-success)" style={{ filter: 'drop-shadow(0 0 5px var(--color-success))' }} />
                     </div>
                     <div style={styles.fileInfo}>
                       <div style={styles.fileName}>{file.name}</div>
@@ -202,8 +200,8 @@ export default function ResumeUploader({ onAnalysisComplete }) {
                   </div>
                 ) : (
                   <div style={styles.uploadPrompt} onClick={handleUploadClick}>
-                    <UploadCloud size={48} color="var(--text-muted)" style={{ marginBottom: '10px' }} />
-                    <h4 style={{ fontSize: '1rem', fontWeight: '600', marginBottom: '4px' }}>
+                    <UploadCloud size={46} color="var(--color-primary)" className="anim-float" style={{ marginBottom: '12px', filter: 'drop-shadow(0 0 8px var(--color-primary-glow))' }} />
+                    <h4 style={{ fontSize: '1.05rem', fontWeight: '800', marginBottom: '6px', color: 'var(--text-primary)' }}>
                       Drag and drop your resume PDF
                     </h4>
                     <p style={styles.promptSub}>
@@ -214,14 +212,14 @@ export default function ResumeUploader({ onAnalysisComplete }) {
               </div>
             ) : (
               // Paste Text Mode
-              <div className="form-group">
+              <div className="form-group anim-fade-in">
                 <label className="form-label">Resume Text Content</label>
                 <textarea
                   className="form-textarea"
                   placeholder="Paste the plain text of your resume here... Include contact info, skills, experience bullet points, and education details."
                   value={pastedText}
                   onChange={(e) => setPastedText(e.target.value)}
-                  style={{ minHeight: '180px' }}
+                  style={{ minHeight: '180px', fontFamily: 'monospace', fontSize: '0.85rem' }}
                 />
               </div>
             )}
@@ -229,15 +227,15 @@ export default function ResumeUploader({ onAnalysisComplete }) {
             {/* Job Description Matching Section */}
             <div style={styles.jdSection}>
               <div style={styles.jdHeader}>
-                <Briefcase size={16} color="var(--color-secondary)" />
-                <h4 style={styles.jdTitle}>Target Job Description <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 'normal' }}>(Optional)</span></h4>
+                <Briefcase size={16} color="var(--color-secondary)" style={{ filter: 'drop-shadow(0 0 4px var(--color-secondary-glow))' }} />
+                <h4 style={styles.jdTitle}>Target Job Description <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: '600' }}>(Optional)</span></h4>
               </div>
               <textarea
                 className="form-textarea"
                 placeholder="Paste the target job listing description here. ResumeAI will analyze the exact keyword gaps, skill requirements, and compatibility scoring for this specific job."
                 value={jobDescription}
                 onChange={(e) => setJobDescription(e.target.value)}
-                style={{ minHeight: '110px' }}
+                style={{ minHeight: '120px' }}
               />
             </div>
 
@@ -256,16 +254,16 @@ export default function ResumeUploader({ onAnalysisComplete }) {
 
         {/* Loading Overlay */}
         {parsing && (
-          <div style={styles.overlay}>
-            <div style={styles.loaderCard} className="glass-card anim-pulse">
-              <Cpu size={36} color="var(--color-secondary)" className="spin" style={{ marginBottom: '16px' }} />
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '8px' }}>Parsing Document Elements</h3>
+          <div style={styles.overlay} className="anim-fade-in">
+            <div style={styles.loaderCard} className="glass-card anim-pulse gradient-border-glow">
+              <Cpu size={40} color="var(--color-accent)" className="spin" style={{ marginBottom: '16px', filter: 'drop-shadow(0 0 10px var(--color-accent-glow))' }} />
+              <h3 style={{ fontSize: '1.3rem', fontWeight: '900', marginBottom: '8px', color: 'var(--text-primary)' }}>Parsing Document Elements</h3>
               <p style={styles.loaderText}>Extracting text layout, parsing contact schemas, and compiling section records client-side.</p>
               
               <div style={styles.progressBg}>
                 <div style={{ ...styles.progressFill, width: `${parseProgress}%` }} />
               </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{parseProgress}% completed</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '700' }}>{parseProgress}% completed</div>
             </div>
           </div>
         )}
@@ -277,7 +275,7 @@ export default function ResumeUploader({ onAnalysisComplete }) {
 
 const styles = {
   container: {
-    padding: '30px',
+    padding: '20px',
     maxWidth: '900px',
     margin: '0 auto',
     display: 'flex',
@@ -296,13 +294,14 @@ const styles = {
   },
   subtitle: {
     color: 'var(--text-secondary)',
-    lineHeight: '1.6',
+    lineHeight: '1.65',
+    fontWeight: '500',
   },
   workspace: {
     position: 'relative',
   },
   formPanel: {
-    padding: '35px',
+    padding: '40px',
   },
   form: {
     display: 'flex',
@@ -312,9 +311,9 @@ const styles = {
   modeToggle: {
     display: 'flex',
     gap: '4px',
-    padding: '4px',
+    padding: '5px',
     background: 'var(--bg-tertiary)',
-    borderRadius: '10px',
+    borderRadius: '12px',
     border: '1px solid var(--glass-border)',
     alignSelf: 'flex-start',
   },
@@ -322,39 +321,39 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
-    padding: '8px 16px',
-    borderRadius: '7px',
+    padding: '8px 18px',
+    borderRadius: '8px',
     border: 'none',
-    fontWeight: '600',
+    fontWeight: '700',
     fontSize: '0.85rem',
     cursor: 'pointer',
-    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+    transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
   },
   errorBox: {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
-    padding: '12px 16px',
-    borderRadius: '10px',
-    background: 'rgba(239, 68, 68, 0.04)',
+    padding: '12px 18px',
+    borderRadius: '12px',
+    background: 'rgba(239, 68, 68, 0.05)',
     border: '1px solid rgba(239, 68, 68, 0.15)',
   },
   errorText: {
     fontSize: '0.85rem',
-    color: '#dc2626',
-    fontWeight: '600',
+    color: 'var(--color-danger)',
+    fontWeight: '700',
   },
   dropzone: {
     border: '2px dashed var(--glass-border)',
-    borderRadius: '14px',
+    borderRadius: '16px',
     padding: '40px 20px',
     textAlign: 'center',
     cursor: 'pointer',
-    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+    transition: 'all var(--transition-speed) cubic-bezier(0.34, 1.56, 0.64, 1)',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    minHeight: '180px',
+    minHeight: '200px',
   },
   uploadPrompt: {
     display: 'flex',
@@ -363,25 +362,27 @@ const styles = {
     cursor: 'pointer',
   },
   promptSub: {
-    fontSize: '0.78rem',
+    fontSize: '0.8rem',
     color: 'var(--text-muted)',
-    marginTop: '4px',
+    marginTop: '6px',
+    fontWeight: '600',
   },
   fileSelected: {
     display: 'flex',
     alignItems: 'center',
     gap: '16px',
-    padding: '16px 20px',
+    padding: '18px 24px',
     background: 'var(--bg-secondary)',
     border: '1px solid var(--glass-border)',
-    borderRadius: '12px',
+    borderRadius: '14px',
     width: '100%',
-    maxWidth: '460px',
+    maxWidth: '480px',
+    boxShadow: 'var(--shadow-sm)',
   },
   fileIconContainer: {
-    padding: '10px',
-    background: 'hsla(145, 65%, 40%, 0.08)',
-    borderRadius: '8px',
+    padding: '12px',
+    background: 'hsla(142, 72%, 40%, 0.08)',
+    borderRadius: '10px',
   },
   fileInfo: {
     flex: 1,
@@ -389,8 +390,8 @@ const styles = {
     overflow: 'hidden',
   },
   fileName: {
-    fontSize: '0.9rem',
-    fontWeight: '700',
+    fontSize: '0.92rem',
+    fontWeight: '800',
     color: 'var(--text-primary)',
     whiteSpace: 'nowrap',
     textOverflow: 'ellipsis',
@@ -400,13 +401,14 @@ const styles = {
     fontSize: '0.75rem',
     color: 'var(--text-muted)',
     marginTop: '2px',
+    fontWeight: '600',
   },
   removeBtn: {
     background: 'none',
     border: 'none',
-    color: '#ef4444',
+    color: 'var(--color-danger)',
     fontSize: '0.78rem',
-    fontWeight: '600',
+    fontWeight: '700',
     cursor: 'pointer',
     textDecoration: 'underline',
   },
@@ -415,7 +417,7 @@ const styles = {
     flexDirection: 'column',
     gap: '10px',
     borderTop: '1px solid var(--glass-border)',
-    paddingTop: '20px',
+    paddingTop: '24px',
   },
   jdHeader: {
     display: 'flex',
@@ -423,13 +425,14 @@ const styles = {
     gap: '8px',
   },
   jdTitle: {
-    fontSize: '0.95rem',
-    fontWeight: '700',
+    fontSize: '0.98rem',
+    fontWeight: '800',
   },
   submitBtn: {
     padding: '14px',
     fontSize: '1rem',
     fontWeight: '700',
+    width: '100%',
   },
   overlay: {
     position: 'absolute',
@@ -438,26 +441,27 @@ const styles = {
     right: 0,
     bottom: 0,
     background: 'var(--overlay-bg)',
-    backdropFilter: 'blur(8px)',
+    backdropFilter: 'blur(10px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: '16px',
+    borderRadius: '24px',
     zIndex: 10,
   },
   loaderCard: {
-    maxWidth: '380px',
-    padding: '30px',
+    maxWidth: '400px',
+    padding: '36px',
     textAlign: 'center',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
   },
   loaderText: {
-    fontSize: '0.8rem',
+    fontSize: '0.82rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.55',
-    marginBottom: '16px',
+    lineHeight: '1.6',
+    marginBottom: '20px',
+    fontWeight: '500',
   },
   progressBg: {
     width: '100%',
@@ -465,11 +469,25 @@ const styles = {
     borderRadius: '3px',
     background: 'var(--bg-tertiary)',
     overflow: 'hidden',
-    marginBottom: '8px',
+    marginBottom: '10px',
+    boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.05)',
   },
   progressFill: {
     height: '100%',
-    background: 'linear-gradient(90deg, var(--color-primary), var(--color-secondary))',
+    background: 'linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-secondary))',
     transition: 'width 0.15s ease-out',
   }
 };
+
+// Inject dropzone hover glow effects
+if (typeof document !== 'undefined') {
+  const style = document.createElement('style');
+  style.innerHTML = `
+    .drop-container:hover {
+      border-color: var(--color-primary) !important;
+      background-color: var(--color-primary-glow) !important;
+      box-shadow: var(--shadow-glow) !important;
+    }
+  `;
+  document.head.appendChild(style);
+}

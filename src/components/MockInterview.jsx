@@ -9,7 +9,6 @@ import {
   ShieldAlert, 
   Cpu, 
   RefreshCw, 
-  Briefcase,
   Play
 } from 'lucide-react';
 import { aiService } from '../services/gemini';
@@ -57,10 +56,9 @@ export default function MockInterview({ user, resumes = [] }) {
     setEvaluation(null);
 
     const initialHistory = [];
-    const jobRole = targetJd || chosenResume.matchScore ? 'Target Job Position' : 'Software Engineering Position';
+    const jobRole = targetJd || (chosenResume.matchScore ? 'Target Job Position' : 'Software Engineering Position');
 
     try {
-      // Trigger welcome message + 1st question
       const result = await aiService.mockInterviewStep(
         initialHistory, 
         '', 
@@ -76,7 +74,6 @@ export default function MockInterview({ user, resumes = [] }) {
 
       setChatHistory([welcomeMessage]);
       
-      // Save session to Db
       const sessionData = {
         id: 'chat_' + Date.now(),
         resumeId: selectedResumeId,
@@ -111,7 +108,6 @@ export default function MockInterview({ user, resumes = [] }) {
     setBotThinking(true);
 
     try {
-      // Call AI coach
       const response = await aiService.mockInterviewStep(
         chatHistory, 
         userInput, 
@@ -136,7 +132,6 @@ export default function MockInterview({ user, resumes = [] }) {
         setEvaluation(response.evaluation);
       }
 
-      // Update Database
       const sessionData = {
         id: sessionRecordId,
         resumeId: selectedResumeId,
@@ -174,9 +169,9 @@ export default function MockInterview({ user, resumes = [] }) {
 
       {resumes.length === 0 ? (
         // No Resumes warning
-        <div style={styles.warningCard} className="glass-card">
-          <ShieldAlert size={36} color="var(--color-warning)" style={{ marginBottom: '12px' }} />
-          <h3 style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '8px' }}>No parsed resumes found</h3>
+        <div style={styles.warningCard} className="glass-card gradient-border-glow anim-float">
+          <ShieldAlert size={38} color="var(--color-warning)" style={{ marginBottom: '16px', filter: 'drop-shadow(0 0 5px var(--color-warning))' }} />
+          <h3 style={{ fontSize: '1.2rem', fontWeight: '900', marginBottom: '8px' }}>No parsed resumes found</h3>
           <p style={styles.warningText}>
             You must parse at least one resume in the **Resume Analyser** tab before you can conduct a technical mock interview!
           </p>
@@ -184,10 +179,10 @@ export default function MockInterview({ user, resumes = [] }) {
       ) : !sessionStarted ? (
         
         // Start interview settings form
-        <div style={styles.setupCard} className="glass-card">
+        <div style={styles.setupCard} className="glass-card gradient-border-glow">
           <div style={styles.setupHeader}>
-            <Cpu size={24} color="var(--color-primary)" />
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '700' }}>Interview Sandbox Configuration</h3>
+            <Cpu size={24} color="var(--color-primary)" style={{ filter: 'drop-shadow(0 0 4px var(--color-primary-glow))' }} />
+            <h3 style={{ fontSize: '1.3rem', fontWeight: '900' }}>Interview Configuration</h3>
           </div>
           
           <form onSubmit={handleStartInterview} style={styles.setupForm}>
@@ -214,12 +209,12 @@ export default function MockInterview({ user, resumes = [] }) {
                 placeholder="Paste the target job description or simply enter a title (e.g. 'Senior Frontend Architect'). The Recruiter AI will dynamically custom-tailor interview questions based on this."
                 value={targetJd}
                 onChange={(e) => setTargetJd(e.target.value)}
-                style={{ minHeight: '110px' }}
+                style={{ minHeight: '120px' }}
               />
             </div>
 
             <button type="submit" className="btn btn-primary" style={styles.startBtn}>
-              <Play size={14} fill="#ffffff" /> Initiate Technical Round
+              <Play size={13} fill="#ffffff" /> Initiate Technical Round
             </button>
           </form>
         </div>
@@ -227,23 +222,26 @@ export default function MockInterview({ user, resumes = [] }) {
       ) : (
         
         // Chat workspace
-        <div style={styles.chatWorkspace}>
+        <div style={styles.chatWorkspace} className="anim-fade-in">
           <div style={styles.chatSplit}>
             
             {/* Chat panels */}
-            <div style={styles.chatCard} className="glass-card">
+            <div style={styles.chatCard} className="glass-card gradient-border-glow">
               <div style={styles.chatHeader}>
                 <div style={styles.botProfile}>
-                  <div style={styles.botAvatar}>
+                  <div style={styles.botAvatar} className="bot-pulse-avatar">
                     <Bot size={18} color="var(--color-secondary)" />
                   </div>
                   <div>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: '700' }}>AIRecruiter Coach</h4>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>Technical Hiring Director</span>
+                    <h4 style={{ fontSize: '0.95rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      AIRecruiter Coach
+                      <span className="live-chat-badge" />
+                    </h4>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: '600' }}>Technical Hiring Director</span>
                   </div>
                 </div>
 
-                <button onClick={handleReset} style={styles.resetBtn} className="btn btn-secondary">
+                <button onClick={handleReset} style={styles.resetBtn} className="btn-secondary">
                   Exit Interview
                 </button>
               </div>
@@ -260,17 +258,18 @@ export default function MockInterview({ user, resumes = [] }) {
                   >
                     {msg.role !== 'user' && (
                       <div style={styles.msgAvatarBot}>
-                        <Bot size={14} color="var(--color-secondary)" />
+                        <Bot size={13} color="var(--color-secondary)" />
                       </div>
                     )}
                     
                     <div 
                       style={{
                         ...styles.bubble,
-                        background: msg.role === 'user' ? 'var(--color-primary)' : 'var(--bg-tertiary)',
+                        background: msg.role === 'user' ? 'linear-gradient(135deg, var(--color-primary), var(--color-accent))' : 'var(--bg-tertiary)',
                         color: msg.role === 'user' ? '#ffffff' : 'var(--text-primary)',
-                        borderRadius: msg.role === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
-                        border: msg.role === 'user' ? 'none' : '1px solid var(--glass-border)'
+                        borderRadius: msg.role === 'user' ? '16px 16px 2px 16px' : '16px 16px 16px 2px',
+                        border: msg.role === 'user' ? 'none' : '1px solid var(--glass-border)',
+                        boxShadow: msg.role === 'user' ? '0 4px 15px hsla(var(--primary-hue), 90%, 58%, 0.15)' : 'var(--shadow-sm)'
                       }}
                     >
                       <div style={styles.bubbleContent}>{msg.content}</div>
@@ -278,16 +277,16 @@ export default function MockInterview({ user, resumes = [] }) {
 
                     {msg.role === 'user' && (
                       <div style={styles.msgAvatarUser}>
-                        <User size={14} color="var(--color-primary)" />
+                        <User size={13} color="var(--color-primary)" />
                       </div>
                     )}
                   </div>
                 ))}
 
                 {botThinking && (
-                  <div style={styles.msgRow}>
+                  <div style={styles.msgRow} className="anim-fade-in">
                     <div style={styles.msgAvatarBot}>
-                      <Bot size={14} color="var(--color-secondary)" />
+                      <Bot size={13} color="var(--color-secondary)" />
                     </div>
                     <div style={styles.thinkingBubble} className="glass-card">
                       <div style={styles.waveContainer}>
@@ -313,13 +312,13 @@ export default function MockInterview({ user, resumes = [] }) {
                     value={userInput}
                     onChange={(e) => setUserInput(e.target.value)}
                     disabled={botThinking}
-                    style={{ borderRadius: '10px 0 0 10px', height: '48px' }}
+                    style={{ borderRadius: '14px 0 0 14px', height: '48px', borderRight: 'none' }}
                   />
                   <button 
                     type="submit" 
                     className="btn btn-primary" 
                     disabled={botThinking || !userInput.trim()}
-                    style={{ borderRadius: '0 10px 10px 0', width: '60px', height: '48px', padding: 0 }}
+                    style={{ borderRadius: '0 14px 14px 0', width: '60px', height: '48px', padding: 0 }}
                   >
                     <Send size={16} />
                   </button>
@@ -334,8 +333,8 @@ export default function MockInterview({ user, resumes = [] }) {
               {latestFeedback && !evaluation && (
                 <div style={styles.feedbackCard} className="glass-card anim-fade-in">
                   <h4 style={styles.feedbackTitle}>
-                    <Cpu size={14} color="var(--color-secondary)" />
-                    Real-time AI Interview Feedback
+                    <Cpu size={14} color="var(--color-secondary)" style={{ filter: 'drop-shadow(0 0 3px var(--color-secondary-glow))' }} />
+                    Real-time AI Speech Coach
                   </h4>
                   <p style={styles.feedbackText}>{latestFeedback}</p>
                 </div>
@@ -343,20 +342,20 @@ export default function MockInterview({ user, resumes = [] }) {
 
               {/* Final Score Report card */}
               {evaluation && (
-                <div style={styles.evaluationCard} className="glass-card anim-fade-in">
+                <div style={styles.evaluationCard} className="glass-card anim-fade-in gradient-border-glow">
                   <div style={styles.evalHeader}>
-                    <Award size={20} color="var(--color-warning)" />
-                    <h4 style={{ fontSize: '1.05rem', fontWeight: '700' }}>Hiring Manager Scorecard</h4>
+                    <Award size={22} color="var(--color-warning)" style={{ filter: 'drop-shadow(0 0 4px var(--color-warning))' }} />
+                    <h4 style={{ fontSize: '1.1rem', fontWeight: '900', color: 'var(--text-primary)' }}>Performance Scorecard</h4>
                   </div>
 
                   <div style={styles.evalScoreRow}>
-                    <div style={styles.evalCircle}>
+                    <div style={styles.evalCircle} className="eval-glow-score">
                       <span style={styles.evalScoreNum}>{evaluation.score}</span>
                       <span style={styles.evalScoreLabel}>/100</span>
                     </div>
                     <div style={styles.evalVerdict}>
-                      <span style={{ fontWeight: '700', fontSize: '0.9rem' }}>Verdict:</span>
-                      <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px', lineHeight: '1.4' }}>
+                      <span style={{ fontWeight: '800', fontSize: '0.9rem', color: 'var(--text-primary)' }}>Director's Decision:</span>
+                      <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '4px', lineHeight: '1.45', fontWeight: '500' }}>
                         {evaluation.score >= 85 
                           ? 'Outstanding performance. Highly qualified. Moving to final decision rounds.' 
                           : evaluation.score >= 70 
@@ -367,11 +366,11 @@ export default function MockInterview({ user, resumes = [] }) {
                   </div>
 
                   <div style={styles.evalSection}>
-                    <div style={styles.evalSubTitle}>Core Performance Strengths</div>
+                    <div style={styles.evalSubTitle}>Core Strengths</div>
                     <div style={styles.evalList}>
                       {evaluation.strengths.map((str, i) => (
                         <div key={i} style={styles.evalListItem}>
-                          <CheckCircle size={14} color="var(--color-success)" style={{ flexShrink: 0 }} />
+                          <CheckCircle size={14} color="var(--color-success)" style={{ flexShrink: 0, marginTop: '2px' }} />
                           <span>{str}</span>
                         </div>
                       ))}
@@ -383,14 +382,14 @@ export default function MockInterview({ user, resumes = [] }) {
                     <div style={styles.evalList}>
                       {evaluation.improvements.map((imp, i) => (
                         <div key={i} style={styles.evalListItem}>
-                          <ShieldAlert size={14} color="var(--color-warning)" style={{ flexShrink: 0 }} />
+                          <ShieldAlert size={14} color="var(--color-warning)" style={{ flexShrink: 0, marginTop: '2px' }} />
                           <span>{imp}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <button onClick={handleReset} className="btn btn-primary" style={{ width: '100%', marginTop: '15px' }}>
+                  <button onClick={handleReset} className="btn btn-primary" style={{ width: '100%', marginTop: '10px' }}>
                     <RefreshCw size={14} /> Restart Mock Round
                   </button>
                 </div>
@@ -404,7 +403,9 @@ export default function MockInterview({ user, resumes = [] }) {
       )}
     </div>
   );
-}const styles = {
+}
+
+const styles = {
   container: {
     padding: '20px',
     maxWidth: '1150px',
@@ -427,6 +428,7 @@ export default function MockInterview({ user, resumes = [] }) {
     color: 'var(--text-secondary)',
     lineHeight: '1.65',
     maxWidth: '850px',
+    fontWeight: '500',
   },
   warningCard: {
     padding: '40px',
@@ -440,11 +442,12 @@ export default function MockInterview({ user, resumes = [] }) {
   warningText: {
     fontSize: '0.88rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.5',
+    lineHeight: '1.55',
     maxWidth: '450px',
+    fontWeight: '500',
   },
   setupCard: {
-    padding: '35px',
+    padding: '40px',
     maxWidth: '680px',
     margin: '0 auto',
     width: '100%',
@@ -454,7 +457,7 @@ export default function MockInterview({ user, resumes = [] }) {
     alignItems: 'center',
     gap: '12px',
     borderBottom: '1px solid var(--glass-border)',
-    paddingBottom: '15px',
+    paddingBottom: '18px',
     marginBottom: '25px',
   },
   setupForm: {
@@ -472,7 +475,7 @@ export default function MockInterview({ user, resumes = [] }) {
   },
   chatSplit: {
     display: 'grid',
-    gridTemplateColumns: '1.6fr 1fr',
+    gridTemplateColumns: '1.65fr 1fr',
     gap: '30px',
     alignItems: 'flex-start',
   },
@@ -480,12 +483,12 @@ export default function MockInterview({ user, resumes = [] }) {
     padding: 0,
     display: 'flex',
     flexDirection: 'column',
-    height: '600px',
+    height: '620px',
     overflow: 'hidden',
   },
   chatHeader: {
-    padding: '16px 20px',
-    background: 'rgba(255,255,255,0.01)',
+    padding: '18px 24px',
+    background: 'rgba(0,0,0,0.01)',
     borderBottom: '1px solid var(--glass-border)',
     display: 'flex',
     justifyContent: 'space-between',
@@ -497,9 +500,9 @@ export default function MockInterview({ user, resumes = [] }) {
     gap: '12px',
   },
   botAvatar: {
-    width: '36px',
-    height: '36px',
-    borderRadius: '10px',
+    width: '38px',
+    height: '38px',
+    borderRadius: '12px',
     background: 'var(--color-secondary-glow)',
     border: '1px solid var(--glass-border)',
     display: 'flex',
@@ -507,8 +510,9 @@ export default function MockInterview({ user, resumes = [] }) {
     justifyContent: 'center',
   },
   resetBtn: {
-    padding: '6px 12px',
+    padding: '7px 14px',
     fontSize: '0.78rem',
+    borderRadius: '8px',
   },
   messagesBox: {
     flex: 1,
@@ -526,9 +530,9 @@ export default function MockInterview({ user, resumes = [] }) {
     width: '100%',
   },
   msgAvatarBot: {
-    width: '26px',
-    height: '26px',
-    borderRadius: '6px',
+    width: '28px',
+    height: '28px',
+    borderRadius: '8px',
     background: 'var(--color-secondary-glow)',
     border: '1px solid var(--glass-border)',
     display: 'flex',
@@ -537,9 +541,9 @@ export default function MockInterview({ user, resumes = [] }) {
     flexShrink: 0,
   },
   msgAvatarUser: {
-    width: '26px',
-    height: '26px',
-    borderRadius: '6px',
+    width: '28px',
+    height: '28px',
+    borderRadius: '8px',
     background: 'var(--color-primary-glow)',
     border: '1px solid var(--glass-border)',
     display: 'flex',
@@ -553,15 +557,18 @@ export default function MockInterview({ user, resumes = [] }) {
     boxShadow: 'var(--shadow-sm)',
   },
   bubbleContent: {
-    fontSize: '0.85rem',
-    lineHeight: '1.55',
+    fontSize: '0.86rem',
+    lineHeight: '1.6',
     whiteSpace: 'pre-wrap',
+    fontWeight: '600',
   },
   thinkingBubble: {
-    padding: '14px 20px',
-    borderRadius: '12px 12px 12px 2px',
+    padding: '14px 22px',
+    borderRadius: '16px 16px 16px 2px',
     display: 'flex',
     alignItems: 'center',
+    background: 'var(--bg-tertiary)',
+    border: '1px solid var(--glass-border)',
   },
   waveContainer: {
     display: 'flex',
@@ -570,16 +577,16 @@ export default function MockInterview({ user, resumes = [] }) {
     alignItems: 'center',
   },
   waveBar: {
-    width: '3px',
+    width: '3.5px',
     height: '8px',
-    borderRadius: '1px',
+    borderRadius: '2px',
     background: 'var(--color-secondary)',
-    animation: 'wave 1s infinite alternate ease-in-out',
+    animation: 'wave 0.8s infinite alternate ease-in-out',
   },
   chatForm: {
     display: 'flex',
-    padding: '15px 24px',
-    background: 'rgba(255,255,255,0.01)',
+    padding: '16px 24px',
+    background: 'rgba(0,0,0,0.01)',
     borderTop: '1px solid var(--glass-border)',
   },
   sidePanel: {
@@ -588,83 +595,84 @@ export default function MockInterview({ user, resumes = [] }) {
     gap: '24px',
   },
   feedbackCard: {
-    padding: '20px 24px',
+    padding: '22px 26px',
     borderLeft: '4px solid var(--color-secondary)',
+    boxShadow: 'var(--shadow-sm)',
   },
   feedbackTitle: {
-    fontSize: '0.88rem',
+    fontSize: '0.9rem',
     fontWeight: '800',
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
-    marginBottom: '10px',
+    marginBottom: '12px',
     color: 'var(--color-secondary)',
   },
   feedbackText: {
-    fontSize: '0.8rem',
+    fontSize: '0.82rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.5',
+    lineHeight: '1.55',
+    fontWeight: '600',
   },
   evaluationCard: {
-    padding: '24px',
+    padding: '26px',
     display: 'flex',
     flexDirection: 'column',
-    gap: '20px',
+    gap: '22px',
   },
   evalHeader: {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
     borderBottom: '1px solid var(--glass-border)',
-    paddingBottom: '12px',
+    paddingBottom: '14px',
   },
   evalScoreRow: {
     display: 'flex',
     alignItems: 'center',
-    gap: '20px',
+    gap: '22px',
   },
   evalCircle: {
-    width: '74px',
-    height: '74px',
+    width: '80px',
+    height: '80px',
     borderRadius: '50%',
     border: '4px solid var(--color-warning)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     background: 'var(--color-warning-glow)',
-    boxShadow: 'none',
   },
   evalScoreNum: {
-    fontSize: '1.45rem',
+    fontSize: '1.6rem',
     fontWeight: '900',
     color: 'var(--color-warning)',
   },
   evalScoreLabel: {
-    fontSize: '0.7rem',
+    fontSize: '0.72rem',
     color: 'var(--text-muted)',
-    fontWeight: '700',
+    fontWeight: '800',
   },
   evalVerdict: {
     flex: 1,
   },
   evalSection: {
     borderBottom: '1px solid var(--glass-border)',
-    paddingBottom: '15px',
+    paddingBottom: '16px',
     display: 'flex',
     flexDirection: 'column',
-    gap: '10px',
+    gap: '12px',
   },
   evalSubTitle: {
     fontSize: '0.82rem',
     fontWeight: '800',
     textTransform: 'uppercase',
     color: 'var(--text-muted)',
-    letterSpacing: '0.05em',
+    letterSpacing: '0.06em',
   },
   evalList: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px',
+    gap: '10px',
   },
   evalListItem: {
     display: 'flex',
@@ -672,14 +680,51 @@ export default function MockInterview({ user, resumes = [] }) {
     gap: '8px',
     fontSize: '0.82rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.45',
+    lineHeight: '1.5',
+    fontWeight: '600',
   }
 };
 
-// Add standard wave animations injection
+// Inject custom terminal badges and status rings
 if (typeof document !== 'undefined') {
   const style = document.createElement('style');
   style.innerHTML = `
+    @keyframes pulse-live {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    
+    .live-chat-badge {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-success);
+      position: relative;
+    }
+    .live-chat-badge::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid var(--color-success);
+      animation: pulse-live 1.6s infinite ease-out;
+    }
+    
+    .bot-pulse-avatar {
+      box-shadow: 0 0 10px var(--color-secondary-glow);
+      animation: pulse-avatar 3s infinite alternate ease-in-out;
+    }
+    @keyframes pulse-avatar {
+      0% { border-color: var(--glass-border); }
+      100% { border-color: var(--color-secondary); }
+    }
+    
+    .eval-glow-score {
+      box-shadow: 0 0 20px hsla(38, 96%, 48%, 0.15);
+      border-color: var(--color-warning);
+    }
+    
     @keyframes wave {
       0% { height: 4px; }
       100% { height: 16px; }
