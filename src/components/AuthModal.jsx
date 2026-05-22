@@ -76,7 +76,7 @@ export default function AuthModal({ onAuthSuccess, onClose }) {
 
         <div style={styles.header}>
           <div style={styles.iconContainer}>
-            <Sparkles size={24} color="#7C3AED" />
+            <Sparkles size={24} color="var(--color-primary)" />
           </div>
           <h2 style={styles.title}>
             {isLogin ? 'Welcome back to ' : 'Get started with '}
@@ -212,8 +212,8 @@ const styles = {
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(5, 5, 10, 0.85)',
-    backdropFilter: 'blur(8px)',
+    backgroundColor: 'rgba(248, 250, 252, 0.85)',
+    backdropFilter: 'blur(12px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -237,7 +237,7 @@ const styles = {
     transform: 'translateX(-50%)',
     width: '200px',
     height: '100px',
-    background: 'radial-gradient(ellipse, rgba(124, 58, 237, 0.4) 0%, rgba(124, 58, 237, 0) 70%)',
+    background: 'radial-gradient(ellipse, var(--color-primary-glow) 0%, transparent 70%)',
     pointerEvents: 'none',
   },
   header: {
@@ -249,20 +249,20 @@ const styles = {
   },
   iconContainer: {
     padding: '12px',
-    borderRadius: '12px',
-    background: 'rgba(124, 58, 237, 0.1)',
-    border: '1px solid rgba(124, 58, 237, 0.2)',
+    borderRadius: '14px',
+    background: 'var(--color-primary-glow)',
+    border: '1px solid hsla(var(--primary-hue), 84%, 54%, 0.15)',
     marginBottom: '8px',
   },
   title: {
-    fontSize: '1.6rem',
-    fontWeight: '700',
+    fontSize: '1.65rem',
+    fontWeight: '800',
     letterSpacing: '-0.02em',
   },
   subtitle: {
     fontSize: '0.88rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.4',
+    lineHeight: '1.5',
   },
   errorAlert: {
     display: 'flex',
@@ -270,18 +270,18 @@ const styles = {
     gap: '10px',
     padding: '12px 16px',
     borderRadius: '10px',
-    background: 'rgba(239, 68, 68, 0.1)',
-    border: '1px solid rgba(239, 68, 68, 0.2)',
+    background: 'rgba(239, 68, 68, 0.08)',
+    border: '1px solid rgba(239, 68, 68, 0.15)',
   },
   errorText: {
     fontSize: '0.82rem',
-    color: '#f87171',
+    color: '#dc2626',
     fontWeight: '500',
   },
   form: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '15px',
+    gap: '16px',
   },
   label: {
     display: 'flex',
@@ -295,7 +295,7 @@ const styles = {
   },
   eyeBtn: {
     position: 'absolute',
-    right: '12px',
+    right: '14px',
     top: '50%',
     transform: 'translateY(-50%)',
     background: 'none',
@@ -337,9 +337,11 @@ const styles = {
     fontWeight: '600',
     fontSize: '0.9rem',
     background: 'var(--bg-tertiary)',
-    borderColor: 'rgba(6, 182, 212, 0.3)',
+    borderColor: 'hsla(var(--secondary-hue), 90%, 45%, 0.25)',
     color: 'var(--text-primary)',
     cursor: 'pointer',
+    borderRadius: '10px',
+    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
   },
   footer: {
     display: 'flex',
@@ -355,7 +357,7 @@ const styles = {
   toggleBtn: {
     background: 'none',
     border: 'none',
-    color: 'var(--color-purple)',
+    color: 'var(--color-primary)',
     fontWeight: '600',
     cursor: 'pointer',
     padding: 0,

@@ -96,9 +96,9 @@ export default function AnalysisResults({ results, onReupload }) {
 
   // Determine score colors
   const getScoreColor = (score) => {
-    if (score < 50) return '#ef4444'; // Red
-    if (score < 75) return '#f59e0b'; // Amber
-    return '#10b981'; // Green
+    if (score < 50) return 'var(--color-danger)'; // Red
+    if (score < 75) return 'var(--color-warning)'; // Amber
+    return 'var(--color-success)'; // Green
   };
 
   const scoreColor = getScoreColor(atsScore);
@@ -115,7 +115,7 @@ export default function AnalysisResults({ results, onReupload }) {
           <h1 style={styles.title}>Scan <span className="text-gradient">Report</span></h1>
         </div>
         <div style={styles.badgeCloud}>
-          <ShieldCheck size={14} color="#10b981" />
+          <ShieldCheck size={14} color="var(--color-success)" />
           <span>ATS Audited</span>
         </div>
       </div>
@@ -255,13 +255,13 @@ export default function AnalysisResults({ results, onReupload }) {
       {/* Keywords Checklists */}
       <div style={styles.keywordCard} className="glass-card">
         <h3 style={styles.sectionTitleSmall}>
-          <Layers size={16} color="var(--color-purple)" />
+          <Layers size={16} color="var(--color-primary)" />
           Keyword Match & Skills Density Check
         </h3>
         
         <div style={styles.keywordGrid}>
           <div>
-            <div style={{ ...styles.keywordColumnTitle, color: '#34d399' }}>
+            <div style={{ ...styles.keywordColumnTitle, color: 'var(--color-success)' }}>
               ✓ Matched Domain Keywords ({keywords.matched.length})
             </div>
             <div style={styles.badgeWrap}>
@@ -275,7 +275,7 @@ export default function AnalysisResults({ results, onReupload }) {
           </div>
 
           <div>
-            <div style={{ ...styles.keywordColumnTitle, color: '#fbbf24' }}>
+            <div style={{ ...styles.keywordColumnTitle, color: 'var(--color-warning)' }}>
               ⚠ Missing Target Keywords ({keywords.missing.length})
             </div>
             <div style={styles.badgeWrap}>
@@ -299,9 +299,9 @@ export default function AnalysisResults({ results, onReupload }) {
           <div style={styles.auditList}>
             {reviews.formatting.map((rev, i) => (
               <div key={i} style={styles.auditItem}>
-                {rev.status === 'pass' && <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0 }} />}
-                {rev.status === 'warning' && <AlertTriangle size={16} color="#f59e0b" style={{ flexShrink: 0 }} />}
-                {rev.status === 'danger' && <XCircle size={16} color="#ef4444" style={{ flexShrink: 0 }} />}
+                {rev.status === 'pass' && <CheckCircle2 size={16} color="var(--color-success)" style={{ flexShrink: 0 }} />}
+                {rev.status === 'warning' && <AlertTriangle size={16} color="var(--color-warning)" style={{ flexShrink: 0 }} />}
+                {rev.status === 'danger' && <XCircle size={16} color="var(--color-danger)" style={{ flexShrink: 0 }} />}
                 <span style={styles.auditText}>{rev.text}</span>
               </div>
             ))}
@@ -314,9 +314,9 @@ export default function AnalysisResults({ results, onReupload }) {
           <div style={styles.auditList}>
             {reviews.impact.map((rev, i) => (
               <div key={i} style={styles.auditItem}>
-                {rev.status === 'pass' && <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0 }} />}
-                {rev.status === 'warning' && <AlertTriangle size={16} color="#f59e0b" style={{ flexShrink: 0 }} />}
-                {rev.status === 'danger' && <XCircle size={16} color="#ef4444" style={{ flexShrink: 0 }} />}
+                {rev.status === 'pass' && <CheckCircle2 size={16} color="var(--color-success)" style={{ flexShrink: 0 }} />}
+                {rev.status === 'warning' && <AlertTriangle size={16} color="var(--color-warning)" style={{ flexShrink: 0 }} />}
+                {rev.status === 'danger' && <XCircle size={16} color="var(--color-danger)" style={{ flexShrink: 0 }} />}
                 <span style={styles.auditText}>{rev.text}</span>
               </div>
             ))}
@@ -329,9 +329,9 @@ export default function AnalysisResults({ results, onReupload }) {
           <div style={styles.auditList}>
             {reviews.language.map((rev, i) => (
               <div key={i} style={styles.auditItem}>
-                {rev.status === 'pass' && <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0 }} />}
-                {rev.status === 'warning' && <AlertTriangle size={16} color="#f59e0b" style={{ flexShrink: 0 }} />}
-                {rev.status === 'danger' && <XCircle size={16} color="#ef4444" style={{ flexShrink: 0 }} />}
+                {rev.status === 'pass' && <CheckCircle2 size={16} color="var(--color-success)" style={{ flexShrink: 0 }} />}
+                {rev.status === 'warning' && <AlertTriangle size={16} color="var(--color-warning)" style={{ flexShrink: 0 }} />}
+                {rev.status === 'danger' && <XCircle size={16} color="var(--color-danger)" style={{ flexShrink: 0 }} />}
                 <span style={styles.auditText}>{rev.text}</span>
               </div>
             ))}
@@ -344,7 +344,7 @@ export default function AnalysisResults({ results, onReupload }) {
       <div style={styles.inspectorCard} className="glass-card">
         <div style={styles.inspectorHeader}>
           <div style={styles.inspectorTitleLeft}>
-            <FileText size={18} color="var(--color-cyan)" />
+            <FileText size={18} color="var(--color-secondary)" />
             <h3 style={{ fontSize: '1.1rem', fontWeight: '700' }}>ATS Parser Inspector</h3>
           </div>
           <p style={styles.inspectorDesc}>
@@ -358,7 +358,7 @@ export default function AnalysisResults({ results, onReupload }) {
             onClick={() => setActiveInspectorTab('skills')} 
             style={{ 
               ...styles.tabBtn, 
-              borderBottomColor: activeInspectorTab === 'skills' ? 'var(--color-purple)' : 'transparent',
+              borderBottomColor: activeInspectorTab === 'skills' ? 'var(--color-primary)' : 'transparent',
               color: activeInspectorTab === 'skills' ? 'var(--text-primary)' : 'var(--text-secondary)'
             }}
           >
@@ -368,7 +368,7 @@ export default function AnalysisResults({ results, onReupload }) {
             onClick={() => setActiveInspectorTab('experience')} 
             style={{ 
               ...styles.tabBtn, 
-              borderBottomColor: activeInspectorTab === 'experience' ? 'var(--color-purple)' : 'transparent',
+              borderBottomColor: activeInspectorTab === 'experience' ? 'var(--color-primary)' : 'transparent',
               color: activeInspectorTab === 'experience' ? 'var(--text-primary)' : 'var(--text-secondary)'
             }}
           >
@@ -378,7 +378,7 @@ export default function AnalysisResults({ results, onReupload }) {
             onClick={() => setActiveInspectorTab('profile')} 
             style={{ 
               ...styles.tabBtn, 
-              borderBottomColor: activeInspectorTab === 'profile' ? 'var(--color-purple)' : 'transparent',
+              borderBottomColor: activeInspectorTab === 'profile' ? 'var(--color-primary)' : 'transparent',
               color: activeInspectorTab === 'profile' ? 'var(--text-primary)' : 'var(--text-secondary)'
             }}
           >
@@ -499,7 +499,7 @@ const styles = {
   },
   title: {
     fontSize: '2.2rem',
-    fontWeight: '800',
+    fontWeight: '900',
     letterSpacing: '-0.02em',
   },
   badgeCloud: {
@@ -508,11 +508,11 @@ const styles = {
     gap: '6px',
     padding: '6px 12px',
     borderRadius: '8px',
-    background: 'rgba(16, 185, 129, 0.08)',
-    border: '1px solid rgba(16, 185, 129, 0.15)',
-    color: '#34d399',
+    background: 'hsla(145, 65%, 40%, 0.08)',
+    border: '1px solid hsla(145, 65%, 40%, 0.15)',
+    color: 'var(--color-success)',
     fontSize: '0.8rem',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   scoringGrid: {
     display: 'grid',
@@ -529,7 +529,7 @@ const styles = {
   },
   cardLabel: {
     fontSize: '1.05rem',
-    fontWeight: '700',
+    fontWeight: '800',
     color: 'var(--text-secondary)',
     alignSelf: 'flex-start',
   },
@@ -549,17 +549,17 @@ const styles = {
   },
   radialNumber: {
     fontSize: '3rem',
-    fontWeight: '800',
+    fontWeight: '900',
   },
   radialPercent: {
     fontSize: '1rem',
     color: 'var(--text-muted)',
     marginLeft: '2px',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   scoreVerdict: {
     fontSize: '0.88rem',
-    fontWeight: '500',
+    fontWeight: '600',
     lineHeight: '1.4',
     padding: '12px 16px',
     borderRadius: '10px',
@@ -582,12 +582,12 @@ const styles = {
   },
   matchScoreLabel: {
     fontSize: '0.9rem',
-    fontWeight: '600',
+    fontWeight: '700',
     color: 'var(--text-secondary)',
   },
   matchScoreNumber: {
     fontSize: '2rem',
-    fontWeight: '800',
+    fontWeight: '900',
   },
   matchBarBg: {
     width: '100%',
@@ -611,7 +611,7 @@ const styles = {
   insightText: {
     fontSize: '0.8rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.5',
+    lineHeight: '1.55',
   },
   noJdBox: {
     display: 'flex',
@@ -619,16 +619,16 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     padding: '30px 20px',
-    background: 'rgba(0,0,0,0.1)',
+    background: 'var(--bg-secondary)',
     border: '1px dashed var(--glass-border)',
-    borderRadius: '12px',
+    borderRadius: '14px',
     width: '100%',
     flex: 1,
   },
   noJdText: {
     fontSize: '0.78rem',
     color: 'var(--text-muted)',
-    lineHeight: '1.4',
+    lineHeight: '1.45',
     maxWidth: '280px',
     marginTop: '6px',
   },
@@ -637,7 +637,7 @@ const styles = {
   },
   sectionTitleSmall: {
     fontSize: '1.15rem',
-    fontWeight: '700',
+    fontWeight: '800',
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
@@ -652,7 +652,7 @@ const styles = {
   },
   keywordColumnTitle: {
     fontSize: '0.85rem',
-    fontWeight: '700',
+    fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
     marginBottom: '15px',
@@ -665,21 +665,21 @@ const styles = {
   matchedBadge: {
     padding: '5px 12px',
     borderRadius: '6px',
-    background: 'rgba(16, 185, 129, 0.08)',
-    border: '1px solid rgba(16, 185, 129, 0.2)',
-    color: '#34d399',
+    background: 'hsla(145, 65%, 40%, 0.08)',
+    border: '1px solid hsla(145, 65%, 40%, 0.15)',
+    color: 'var(--color-success)',
     fontSize: '0.8rem',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   missingBadge: {
     padding: '5px 12px',
     borderRadius: '6px',
-    background: 'rgba(245, 158, 11, 0.08)',
-    border: '1px solid rgba(245, 158, 11, 0.2)',
-    color: '#fbbf24',
+    background: 'var(--color-warning-glow)',
+    border: '1px solid hsla(38, 92%, 50%, 0.2)',
+    color: 'var(--color-warning)',
     fontSize: '0.8rem',
-    fontWeight: '600',
-    boxShadow: '0 0 10px rgba(245, 158, 11, 0.03)',
+    fontWeight: '700',
+    boxShadow: '0 0 10px hsla(38, 92%, 50%, 0.03)',
   },
   emptyText: {
     fontSize: '0.82rem',
@@ -696,7 +696,7 @@ const styles = {
   },
   auditTitle: {
     fontSize: '1rem',
-    fontWeight: '700',
+    fontWeight: '800',
     marginBottom: '16px',
     borderBottom: '1px solid var(--glass-border)',
     paddingBottom: '10px',
@@ -714,7 +714,7 @@ const styles = {
   auditText: {
     fontSize: '0.82rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.4',
+    lineHeight: '1.45',
   },
   inspectorCard: {
     padding: '30px',
@@ -745,12 +745,12 @@ const styles = {
     padding: '8px 12px 10px 12px',
     cursor: 'pointer',
     fontSize: '0.88rem',
-    fontWeight: '600',
-    transition: 'all 0.2s ease',
+    fontWeight: '700',
+    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
   },
   tabContent: {
-    background: 'rgba(0,0,0,0.1)',
-    borderRadius: '10px',
+    background: 'var(--bg-secondary)',
+    borderRadius: '12px',
     padding: '20px',
     border: '1px solid var(--glass-border)',
   },
@@ -762,10 +762,11 @@ const styles = {
   inspectorSkillBadge: {
     padding: '5px 12px',
     borderRadius: '6px',
-    background: 'rgba(255,255,255,0.02)',
+    background: 'var(--bg-tertiary)',
     border: '1px solid var(--glass-border)',
     color: 'var(--text-secondary)',
     fontSize: '0.82rem',
+    fontWeight: '500',
   },
   expInspectorWrap: {
     display: 'flex',
@@ -784,19 +785,19 @@ const styles = {
   },
   expRole: {
     fontSize: '0.98rem',
-    fontWeight: '700',
+    fontWeight: '800',
   },
   expCompany: {
     fontSize: '0.82rem',
-    color: 'var(--color-purple)',
-    fontWeight: '600',
+    color: 'var(--color-primary)',
+    fontWeight: '700',
     display: 'block',
     marginTop: '2px',
   },
   expDuration: {
     fontSize: '0.8rem',
     color: 'var(--text-muted)',
-    fontWeight: '500',
+    fontWeight: '600',
   },
   expBullets: {
     paddingLeft: '18px',
@@ -807,7 +808,7 @@ const styles = {
   expBullet: {
     fontSize: '0.82rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.4',
+    lineHeight: '1.45',
   },
   profileInspectorWrap: {
     display: 'flex',
@@ -840,8 +841,8 @@ const styles = {
   },
   metaLink: {
     fontSize: '0.85rem',
-    color: 'var(--color-cyan)',
-    fontWeight: '600',
+    color: 'var(--color-secondary)',
+    fontWeight: '700',
     textDecoration: 'underline',
     display: 'flex',
     alignItems: 'center',
@@ -849,10 +850,10 @@ const styles = {
   summaryValue: {
     fontSize: '0.85rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.6',
-    background: 'rgba(255,255,255,0.01)',
+    lineHeight: '1.65',
+    background: 'var(--bg-tertiary)',
     padding: '12px 16px',
-    borderRadius: '8px',
+    borderRadius: '10px',
     border: '1px solid var(--glass-border)',
     marginTop: '6px',
   },

@@ -57,13 +57,13 @@ export default function Dashboard({
         <div style={styles.sidebarHeader}>
           {!collapsed && (
             <div style={styles.logoText}>
-              <CloudLightning size={22} color="#7C3AED" />
+              <CloudLightning size={22} color="var(--color-primary)" />
               <span className="text-gradient" style={{ fontWeight: '800', fontSize: '1.25rem' }}>ResumeAI</span>
             </div>
           )}
           {collapsed && (
             <div style={styles.logoTextCollapsed}>
-              <CloudLightning size={22} color="#7C3AED" />
+              <CloudLightning size={22} color="var(--color-primary)" />
             </div>
           )}
           <button 
@@ -88,13 +88,13 @@ export default function Dashboard({
                   style={{
                     ...styles.navItem,
                     justifyContent: collapsed ? 'center' : 'flex-start',
-                    background: isActive ? 'var(--color-purple-glow)' : 'transparent',
+                    background: isActive ? 'var(--color-primary-glow)' : 'transparent',
                     color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    borderColor: isActive ? 'rgba(124, 58, 237, 0.25)' : 'transparent'
+                    borderColor: isActive ? 'hsla(var(--primary-hue), 84%, 54%, 0.15)' : 'transparent'
                   }}
                   title={collapsed ? item.label : undefined}
                 >
-                  <Icon size={18} color={isActive ? '#a78bfa' : 'var(--text-secondary)'} style={{ flexShrink: 0 }} />
+                  <Icon size={18} color={isActive ? 'var(--color-primary)' : 'var(--text-secondary)'} style={{ flexShrink: 0 }} />
                   {!collapsed && <span style={styles.navLabel}>{item.label}</span>}
                 </button>
               );
@@ -109,7 +109,7 @@ export default function Dashboard({
               <img src={user.photoURL} alt="Avatar" style={styles.avatar} />
             ) : (
               <div style={styles.avatarPlaceholder}>
-                <User size={16} color="#7C3AED" />
+                <User size={16} color="var(--color-primary)" />
               </div>
             )}
             {!collapsed && (
@@ -191,16 +191,16 @@ const styles = {
   },
   sidebar: {
     position: 'fixed',
-    top: '15px',
-    left: '15px',
-    bottom: '15px',
-    height: 'calc(100vh - 30px)',
+    top: '20px',
+    left: '20px',
+    bottom: '20px',
+    height: 'calc(100vh - 40px)',
     display: 'flex',
     flexDirection: 'column',
     zIndex: 100,
     borderRadius: '16px',
     overflow: 'hidden',
-    padding: '20px 10px',
+    padding: '24px 12px',
     transition: 'width var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1)',
     background: 'var(--glass-bg)',
     border: '1px solid var(--glass-border)',
@@ -224,15 +224,15 @@ const styles = {
     width: '100%',
   },
   collapseBtn: {
-    padding: '4px',
-    borderRadius: '6px',
+    padding: '6px',
+    borderRadius: '8px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     background: 'var(--bg-tertiary)',
     cursor: 'pointer',
     position: 'absolute',
-    right: '-15px',
+    right: '-16px',
     top: '50%',
     transform: 'translateY(-50%)',
     zIndex: 10,
@@ -253,17 +253,17 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '12px',
-    padding: '12px 14px',
-    borderRadius: '10px',
+    padding: '12px 16px',
+    borderRadius: '12px',
     border: '1px solid transparent',
     cursor: 'pointer',
     width: '100%',
     textAlign: 'left',
-    transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
   },
   navLabel: {
     fontSize: '0.88rem',
-    fontWeight: '500',
+    fontWeight: '600',
   },
   sidebarFooter: {
     borderTop: '1px solid var(--glass-border)',
@@ -277,7 +277,7 @@ const styles = {
     alignItems: 'center',
     gap: '12px',
     padding: '8px',
-    borderRadius: '8px',
+    borderRadius: '10px',
     background: 'rgba(255,255,255,0.01)',
   },
   avatar: {
@@ -290,8 +290,8 @@ const styles = {
     width: '32px',
     height: '32px',
     borderRadius: '50%',
-    background: 'var(--color-purple-glow)',
-    border: '1px solid rgba(124, 58, 237, 0.2)',
+    background: 'var(--color-primary-glow)',
+    border: '1px solid hsla(var(--primary-hue), 84%, 54%, 0.15)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -303,7 +303,7 @@ const styles = {
   },
   userName: {
     fontSize: '0.85rem',
-    fontWeight: '600',
+    fontWeight: '700',
     color: 'var(--text-primary)',
     whiteSpace: 'nowrap',
     textOverflow: 'ellipsis',
@@ -320,14 +320,14 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '12px',
-    padding: '12px 14px',
-    borderRadius: '10px',
+    padding: '12px 16px',
+    borderRadius: '12px',
     border: 'none',
     background: 'rgba(239, 68, 68, 0.05)',
     cursor: 'pointer',
     width: '100%',
     textAlign: 'left',
-    transition: 'all 0.25s ease',
+    transition: 'all 0.3s ease',
   },
   mainShell: {
     flex: 1,
@@ -339,28 +339,30 @@ const styles = {
   },
   header: {
     height: 'var(--header-height)',
-    margin: '15px 15px 0 15px',
+    margin: '20px 20px 0 20px',
     borderRadius: '16px',
-    padding: '0 25px',
+    padding: '0 30px',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
     background: 'var(--glass-bg)',
     border: '1px solid var(--glass-border)',
-    boxShadow: '0 4px 20px 0 var(--shadow-sm)',
+    boxShadow: 'var(--shadow-sm)',
+    backdropFilter: 'blur(20px) saturate(180%)',
   },
   headerLeft: {
     display: 'flex',
     alignItems: 'center',
   },
   headerTitle: {
-    fontSize: '1.25rem',
-    fontWeight: '700',
+    fontSize: '1.35rem',
+    fontWeight: '800',
+    letterSpacing: '-0.02em',
   },
   headerRight: {
     display: 'flex',
     alignItems: 'center',
-    gap: '15px',
+    gap: '16px',
   },
   connectionBadgeContainer: {
     display: 'flex',
@@ -369,26 +371,26 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     gap: '6px',
-    padding: '5px 10px',
-    borderRadius: '6px',
-    background: 'rgba(16, 185, 129, 0.08)',
-    border: '1px solid rgba(16, 185, 129, 0.15)',
-    color: '#34d399',
+    padding: '6px 12px',
+    borderRadius: '8px',
+    background: 'hsla(145, 65%, 40%, 0.08)',
+    border: '1px solid hsla(145, 65%, 40%, 0.15)',
+    color: 'var(--color-success)',
     fontSize: '0.78rem',
-    fontWeight: '600',
+    fontWeight: '700',
     letterSpacing: '0.01em',
   },
   badgeSim: {
     display: 'inline-flex',
     alignItems: 'center',
     gap: '6px',
-    padding: '5px 10px',
-    borderRadius: '6px',
-    background: 'rgba(6, 182, 212, 0.08)',
-    border: '1px solid rgba(6, 182, 212, 0.15)',
-    color: '#06b6d4',
+    padding: '6px 12px',
+    borderRadius: '8px',
+    background: 'var(--color-secondary-glow)',
+    border: '1px solid hsla(var(--secondary-hue), 90%, 45%, 0.15)',
+    color: 'var(--color-secondary)',
     fontSize: '0.78rem',
-    fontWeight: '600',
+    fontWeight: '700',
     letterSpacing: '0.01em',
   },
   themeBtn: {
@@ -401,7 +403,7 @@ const styles = {
   },
   contentBody: {
     flex: 1,
-    padding: '15px',
+    padding: '20px',
     overflowY: 'auto',
     position: 'relative',
   }

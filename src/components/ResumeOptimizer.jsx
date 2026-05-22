@@ -77,8 +77,8 @@ export default function ResumeOptimizer() {
         {/* Loading placeholder */}
         {loading && (
           <div style={styles.loadingCard} className="glass-card anim-pulse">
-            <RefreshCw size={24} className="spin" color="var(--color-cyan)" />
-            <div style={{ fontSize: '0.88rem', fontWeight: '500', color: 'var(--text-secondary)' }}>
+            <RefreshCw size={24} className="spin" color="var(--color-secondary)" />
+            <div style={{ fontSize: '0.88rem', fontWeight: '600', color: 'var(--text-secondary)' }}>
               Restructuring text layers...
             </div>
           </div>
@@ -99,41 +99,41 @@ export default function ResumeOptimizer() {
                   onClick={() => handleCopy(results.standard, 'std')} 
                   style={styles.copyBtn}
                 >
-                  {copiedId === 'std' ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
+                  {copiedId === 'std' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
                 </button>
               </div>
               <p style={styles.resultText}>{results.standard}</p>
             </div>
 
             {/* Action Verb Focused */}
-            <div style={{ ...styles.resultCard, borderLeft: '4px solid var(--color-purple)' }} className="glass-card">
+            <div style={{ ...styles.resultCard, borderLeft: '4px solid var(--color-primary)' }} className="glass-card">
               <div style={styles.resultHeader}>
                 <div style={styles.badgeLabel}>
-                  <Flame size={14} color="#a78bfa" />
-                  <span style={{ color: '#a78bfa', fontWeight: '700' }}>Active Action-Verb</span>
+                  <Flame size={14} color="var(--color-primary)" />
+                  <span style={{ color: 'var(--color-primary)', fontWeight: '700' }}>Active Action-Verb</span>
                 </div>
                 <button 
                   onClick={() => handleCopy(results.actionVerb, 'verb')} 
                   style={styles.copyBtn}
                 >
-                  {copiedId === 'verb' ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
+                  {copiedId === 'verb' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
                 </button>
               </div>
               <p style={styles.resultText}>{results.actionVerb}</p>
             </div>
 
             {/* Quantified Metrics */}
-            <div style={{ ...styles.resultCard, borderLeft: '4px solid var(--color-cyan)' }} className="glass-card">
+            <div style={{ ...styles.resultCard, borderLeft: '4px solid var(--color-secondary)' }} className="glass-card">
               <div style={styles.resultHeader}>
                 <div style={styles.badgeLabel}>
-                  <Award size={14} color="#06B6D4" />
-                  <span style={{ color: '#06B6D4', fontWeight: '700' }}>Metrics & Quantified Impact</span>
+                  <Award size={14} color="var(--color-secondary)" />
+                  <span style={{ color: 'var(--color-secondary)', fontWeight: '700' }}>Metrics & Quantified Impact</span>
                 </div>
                 <button 
                   onClick={() => handleCopy(results.metricsQuantified, 'metrics')} 
                   style={styles.copyBtn}
                 >
-                  {copiedId === 'metrics' ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
+                  {copiedId === 'metrics' ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
                 </button>
               </div>
               <p style={styles.resultText}>{results.metricsQuantified}</p>
@@ -163,12 +163,12 @@ const styles = {
   },
   title: {
     fontSize: '2.2rem',
-    fontWeight: '800',
+    fontWeight: '900',
     letterSpacing: '-0.02em',
   },
   subtitle: {
     color: 'var(--text-secondary)',
-    lineHeight: '1.6',
+    lineHeight: '1.65',
   },
   workspace: {
     display: 'flex',
@@ -185,7 +185,7 @@ const styles = {
   },
   submitBtn: {
     padding: '12px 20px',
-    fontWeight: '600',
+    fontWeight: '700',
     alignSelf: 'flex-start',
   },
   loadingCard: {
@@ -217,7 +217,7 @@ const styles = {
     alignItems: 'center',
     gap: '8px',
     fontSize: '0.78rem',
-    fontWeight: '600',
+    fontWeight: '700',
     textTransform: 'uppercase',
     color: 'var(--text-muted)',
     letterSpacing: '0.05em',
@@ -232,12 +232,12 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    transition: 'all 0.2s ease',
+    transition: 'all 0.3s ease',
   },
   resultText: {
     fontSize: '0.88rem',
     color: 'var(--text-primary)',
-    lineHeight: '1.5',
+    lineHeight: '1.55',
     fontWeight: '500',
   }
 };

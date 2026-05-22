@@ -98,7 +98,7 @@ export default function JobRecommendations({ resumes = [] }) {
 
       {resumes.length === 0 ? (
         <div style={styles.warningCard} className="glass-card">
-          <Info size={36} color="#06B6D4" style={{ marginBottom: '12px' }} />
+          <Info size={36} color="var(--color-secondary)" style={{ marginBottom: '12px' }} />
           <h3 style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '8px' }}>No resume data available</h3>
           <p style={styles.warningText}>
             Please upload a resume in the **Resume Analyser** tab first so we can parse your skills and recommend matched opportunities!
@@ -129,7 +129,7 @@ export default function JobRecommendations({ resumes = [] }) {
             {/* Jobs list */}
             <div style={styles.listSection}>
               <h3 style={styles.sectionTitle}>
-                <Briefcase size={16} color="var(--color-purple)" />
+                <Briefcase size={16} color="var(--color-primary)" />
                 Compatible Job Listings
               </h3>
 
@@ -146,9 +146,9 @@ export default function JobRecommendations({ resumes = [] }) {
                       <div 
                         style={{
                           ...styles.scoreBadge,
-                          background: job.matchScore >= 80 ? 'rgba(16, 185, 129, 0.08)' : job.matchScore >= 60 ? 'rgba(245, 158, 11, 0.08)' : 'rgba(239, 68, 68, 0.08)',
-                          borderColor: job.matchScore >= 80 ? 'rgba(16, 185, 129, 0.2)' : job.matchScore >= 60 ? 'rgba(245, 158, 11, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                          color: job.matchScore >= 80 ? '#34d399' : job.matchScore >= 60 ? '#fbbf24' : '#f87171'
+                          background: job.matchScore >= 80 ? 'var(--color-success-glow)' : job.matchScore >= 60 ? 'var(--color-warning-glow)' : 'var(--color-danger-glow)',
+                          borderColor: job.matchScore >= 80 ? 'hsla(145, 65%, 40%, 0.15)' : job.matchScore >= 60 ? 'hsla(38, 92%, 50%, 0.15)' : 'hsla(0, 84%, 60%, 0.15)',
+                          color: job.matchScore >= 80 ? 'var(--color-success)' : job.matchScore >= 60 ? 'var(--color-warning)' : 'var(--color-danger)'
                         }}
                       >
                         <span style={{ fontSize: '1rem', fontWeight: '800' }}>{job.matchScore}%</span>
@@ -177,9 +177,9 @@ export default function JobRecommendations({ resumes = [] }) {
                               key={s} 
                               style={{
                                 ...styles.skillBadge,
-                                background: isMatched ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255,255,255,0.02)',
-                                borderColor: isMatched ? 'rgba(16, 185, 129, 0.2)' : 'var(--glass-border)',
-                                color: isMatched ? '#34d399' : 'var(--text-secondary)'
+                                background: isMatched ? 'var(--color-success-glow)' : 'rgba(255,255,255,0.02)',
+                                borderColor: isMatched ? 'hsla(145, 65%, 40%, 0.15)' : 'var(--glass-border)',
+                                color: isMatched ? 'var(--color-success)' : 'var(--text-secondary)'
                               }}
                             >
                               {s}
@@ -207,7 +207,7 @@ export default function JobRecommendations({ resumes = [] }) {
             {/* Radar summary stats card */}
             <div style={styles.summaryCard} className="glass-card">
               <div style={styles.summaryHeader}>
-                <TrendingUp size={18} color="var(--color-cyan)" />
+                <TrendingUp size={18} color="var(--color-secondary)" />
                 <h4 style={{ fontSize: '1.05rem', fontWeight: '700' }}>Skills Overlap Analysis</h4>
               </div>
 
@@ -255,12 +255,12 @@ const styles = {
   },
   title: {
     fontSize: '2.2rem',
-    fontWeight: '800',
+    fontWeight: '900',
     letterSpacing: '-0.02em',
   },
   subtitle: {
     color: 'var(--text-secondary)',
-    lineHeight: '1.6',
+    lineHeight: '1.65',
     maxWidth: '850px',
   },
   warningCard: {
@@ -290,7 +290,7 @@ const styles = {
   },
   selectorLabel: {
     fontSize: '0.85rem',
-    fontWeight: '600',
+    fontWeight: '700',
     color: 'var(--text-secondary)',
   },
   mainGrid: {
@@ -306,7 +306,7 @@ const styles = {
   },
   sectionTitle: {
     fontSize: '1.1rem',
-    fontWeight: '700',
+    fontWeight: '800',
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
@@ -331,12 +331,12 @@ const styles = {
   },
   jobRole: {
     fontSize: '1.1rem',
-    fontWeight: '700',
+    fontWeight: '800',
   },
   jobCompany: {
     fontSize: '0.85rem',
-    color: 'var(--color-purple)',
-    fontWeight: '600',
+    color: 'var(--color-primary)',
+    fontWeight: '700',
     marginTop: '2px',
     display: 'block',
   },
@@ -367,7 +367,7 @@ const styles = {
   },
   skillsLabel: {
     fontSize: '0.75rem',
-    fontWeight: '700',
+    fontWeight: '800',
     color: 'var(--text-muted)',
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
@@ -382,7 +382,7 @@ const styles = {
     borderRadius: '4px',
     border: '1px solid transparent',
     fontSize: '0.75rem',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   applyBtn: {
     alignSelf: 'flex-start',
@@ -411,7 +411,7 @@ const styles = {
   },
   radarLabel: {
     fontSize: '0.78rem',
-    fontWeight: '700',
+    fontWeight: '800',
     textTransform: 'uppercase',
     color: 'var(--text-muted)',
     letterSpacing: '0.05em',
@@ -420,27 +420,27 @@ const styles = {
     display: 'flex',
     flexWrap: 'wrap',
     gap: '6px',
-    background: 'rgba(0,0,0,0.1)',
+    background: 'var(--bg-secondary)',
     padding: '16px',
-    borderRadius: '10px',
+    borderRadius: '12px',
     border: '1px solid var(--glass-border)',
   },
   inspectorSkillBadge: {
     padding: '4px 10px',
     borderRadius: '4px',
-    background: 'rgba(255,255,255,0.02)',
+    background: 'var(--bg-tertiary)',
     border: '1px solid var(--glass-border)',
     color: 'var(--text-secondary)',
     fontSize: '0.75rem',
   },
   compatibilityRatingBox: {
     padding: '16px',
-    borderRadius: '10px',
-    background: 'rgba(255,255,255,0.01)',
+    borderRadius: '12px',
+    background: 'var(--bg-tertiary)',
     border: '1px solid var(--glass-border)',
   },
   compatibilityTitle: {
     fontSize: '0.85rem',
-    fontWeight: '700',
+    fontWeight: '800',
   }
 };

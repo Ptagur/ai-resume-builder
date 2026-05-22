@@ -103,14 +103,14 @@ export default function IntegrationSettings() {
 
       {successMsg && (
         <div style={styles.successAlert}>
-          <CheckCircle size={18} color="#10b981" />
+          <CheckCircle size={18} color="var(--color-success)" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
         <div style={styles.errorAlert}>
-          <AlertCircle size={18} color="#ef4444" />
+          <AlertCircle size={18} color="var(--color-danger)" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -121,7 +121,7 @@ export default function IntegrationSettings() {
         <div style={styles.card} className="glass-card">
           <div style={styles.cardHeader}>
             <div style={styles.iconContainerPurple}>
-              <Database size={20} color="#7C3AED" />
+              <Database size={20} color="var(--color-primary)" />
             </div>
             <div>
               <h3 style={styles.cardTitle}>Cloud Database Setup</h3>
@@ -146,7 +146,7 @@ export default function IntegrationSettings() {
 
           {!isFbConnected && (
             <div style={styles.infoBox}>
-              <Info size={16} color="#06B6D4" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <Info size={16} color="var(--color-secondary)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <p style={styles.infoText}>
                 <strong>Simulator Active:</strong> Resumes and interview history are currently saved locally to your browser's index storage. 
                 They won't be synced in the cloud. Fill in the keys on the right to store them permanently.
@@ -236,7 +236,7 @@ export default function IntegrationSettings() {
         <div style={styles.card} className="glass-card">
           <div style={styles.cardHeader}>
             <div style={styles.iconContainerCyan}>
-              <Key size={20} color="#06B6D4" />
+              <Key size={20} color="var(--color-secondary)" />
             </div>
             <div>
               <h3 style={styles.cardTitle}>Gemini AI Key</h3>
@@ -260,7 +260,7 @@ export default function IntegrationSettings() {
           </div>
 
           <div style={styles.infoBox}>
-            <HelpCircle size={16} color="#fbbf24" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <HelpCircle size={16} color="var(--color-warning)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <p style={styles.infoText}>
               <strong>Heuristics Active:</strong> Without a live API key, ResumeAI analyzes resumes and simulates interview chats 
               completely in-browser using rule-based metrics. It works incredibly well, but entering a Gemini key unlocks full contextual LLM capability.
@@ -337,12 +337,12 @@ const styles = {
   },
   title: {
     fontSize: '2.2rem',
-    fontWeight: '800',
+    fontWeight: '900',
     letterSpacing: '-0.02em',
   },
   subtitle: {
     color: 'var(--text-secondary)',
-    lineHeight: '1.6',
+    lineHeight: '1.65',
     maxWidth: '850px',
   },
   grid: {
@@ -364,18 +364,18 @@ const styles = {
   iconContainerPurple: {
     padding: '12px',
     borderRadius: '12px',
-    background: 'rgba(124, 58, 237, 0.1)',
-    border: '1px solid rgba(124, 58, 237, 0.2)',
+    background: 'var(--color-primary-glow)',
+    border: '1px solid var(--glass-border)',
   },
   iconContainerCyan: {
     padding: '12px',
     borderRadius: '12px',
-    background: 'rgba(6, 182, 212, 0.1)',
-    border: '1px solid rgba(6, 182, 212, 0.2)',
+    background: 'var(--color-secondary-glow)',
+    border: '1px solid var(--glass-border)',
   },
   cardTitle: {
     fontSize: '1.25rem',
-    fontWeight: '700',
+    fontWeight: '800',
   },
   cardDesc: {
     fontSize: '0.85rem',
@@ -393,34 +393,34 @@ const styles = {
   },
   statusLabel: {
     fontSize: '0.88rem',
-    fontWeight: '500',
+    fontWeight: '600',
     color: 'var(--text-secondary)',
   },
   badgeGlowSuccess: {
-    boxShadow: '0 0 15px rgba(16, 185, 129, 0.15)',
+    boxShadow: 'none',
   },
   badgeGlowInfo: {
-    boxShadow: '0 0 15px rgba(6, 182, 212, 0.15)',
+    boxShadow: 'none',
   },
   badgeGlowWarning: {
-    boxShadow: '0 0 15px rgba(245, 158, 11, 0.15)',
+    boxShadow: 'none',
   },
   infoBox: {
     display: 'flex',
     gap: '12px',
     padding: '16px',
-    borderRadius: '10px',
-    background: 'rgba(255,255,255,0.02)',
-    borderLeft: '4px solid var(--color-cyan)',
+    borderRadius: '12px',
+    background: 'var(--bg-secondary)',
+    borderLeft: '4px solid var(--color-secondary)',
   },
   infoText: {
     fontSize: '0.8rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.5',
+    lineHeight: '1.55',
   },
   link: {
-    color: 'var(--color-cyan)',
-    fontWeight: '600',
+    color: 'var(--color-secondary)',
+    fontWeight: '700',
     textDecoration: 'underline',
     display: 'inline-flex',
     alignItems: 'center',
@@ -444,24 +444,25 @@ const styles = {
   saveBtn: {
     flex: 2,
     padding: '12px',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   deleteBtn: {
     flex: 1,
     padding: '12px',
-    borderColor: 'rgba(239, 68, 68, 0.2)',
-    color: '#ef4444',
+    borderColor: 'rgba(239, 68, 68, 0.1)',
+    color: 'var(--color-danger)',
+    fontWeight: '600',
   },
   successAlert: {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
     padding: '16px',
-    borderRadius: '10px',
-    background: 'rgba(16, 185, 129, 0.1)',
-    border: '1px solid rgba(16, 185, 129, 0.2)',
-    color: '#34d399',
-    fontWeight: '500',
+    borderRadius: '12px',
+    background: 'var(--color-success-glow)',
+    border: '1px solid hsla(145, 65%, 40%, 0.15)',
+    color: 'var(--color-success)',
+    fontWeight: '600',
     fontSize: '0.9rem',
   },
   errorAlert: {
@@ -469,11 +470,11 @@ const styles = {
     alignItems: 'center',
     gap: '10px',
     padding: '16px',
-    borderRadius: '10px',
-    background: 'rgba(239, 68, 68, 0.1)',
-    border: '1px solid rgba(239, 68, 68, 0.2)',
-    color: '#f87171',
-    fontWeight: '500',
+    borderRadius: '12px',
+    background: 'var(--color-danger-glow)',
+    border: '1px solid hsla(0, 84%, 60%, 0.15)',
+    color: 'var(--color-danger)',
+    fontWeight: '600',
     fontSize: '0.9rem',
   }
 };

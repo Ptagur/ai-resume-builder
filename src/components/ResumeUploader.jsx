@@ -134,7 +134,7 @@ export default function ResumeUploader({ onAnalysisComplete }) {
                 onClick={() => { setTextMode(false); setError(''); }}
                 style={{
                   ...styles.toggleBtn,
-                  background: !textMode ? 'var(--color-purple)' : 'transparent',
+                  background: !textMode ? 'var(--color-primary)' : 'transparent',
                   color: !textMode ? '#ffffff' : 'var(--text-secondary)'
                 }}
               >
@@ -146,7 +146,7 @@ export default function ResumeUploader({ onAnalysisComplete }) {
                 onClick={() => { setTextMode(true); setError(''); }}
                 style={{
                   ...styles.toggleBtn,
-                  background: textMode ? 'var(--color-purple)' : 'transparent',
+                  background: textMode ? 'var(--color-primary)' : 'transparent',
                   color: textMode ? '#ffffff' : 'var(--text-secondary)'
                 }}
               >
@@ -167,8 +167,8 @@ export default function ResumeUploader({ onAnalysisComplete }) {
               <div 
                 style={{
                   ...styles.dropzone,
-                  borderColor: dragActive ? 'var(--color-purple)' : 'var(--glass-border)',
-                  background: dragActive ? 'var(--color-purple-glow)' : 'rgba(0,0,0,0.1)'
+                  borderColor: dragActive ? 'var(--color-primary)' : 'var(--glass-border)',
+                  background: dragActive ? 'var(--color-primary-glow)' : 'rgba(0,0,0,0.1)'
                 }}
                 onDragEnter={handleDrag}
                 onDragOver={handleDrag}
@@ -186,7 +186,7 @@ export default function ResumeUploader({ onAnalysisComplete }) {
                 {file ? (
                   <div style={styles.fileSelected}>
                     <div style={styles.fileIconContainer}>
-                      <FileText size={32} color="#10b981" />
+                      <FileText size={32} color="var(--color-success)" />
                     </div>
                     <div style={styles.fileInfo}>
                       <div style={styles.fileName}>{file.name}</div>
@@ -229,7 +229,7 @@ export default function ResumeUploader({ onAnalysisComplete }) {
             {/* Job Description Matching Section */}
             <div style={styles.jdSection}>
               <div style={styles.jdHeader}>
-                <Briefcase size={16} color="var(--color-cyan)" />
+                <Briefcase size={16} color="var(--color-secondary)" />
                 <h4 style={styles.jdTitle}>Target Job Description <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 'normal' }}>(Optional)</span></h4>
               </div>
               <textarea
@@ -258,7 +258,7 @@ export default function ResumeUploader({ onAnalysisComplete }) {
         {parsing && (
           <div style={styles.overlay}>
             <div style={styles.loaderCard} className="glass-card anim-pulse">
-              <Cpu size={36} color="var(--color-cyan)" className="spin" style={{ marginBottom: '16px' }} />
+              <Cpu size={36} color="var(--color-secondary)" className="spin" style={{ marginBottom: '16px' }} />
               <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '8px' }}>Parsing Document Elements</h3>
               <p style={styles.loaderText}>Extracting text layout, parsing contact schemas, and compiling section records client-side.</p>
               
@@ -291,7 +291,7 @@ const styles = {
   },
   title: {
     fontSize: '2.2rem',
-    fontWeight: '800',
+    fontWeight: '900',
     letterSpacing: '-0.02em',
   },
   subtitle: {
@@ -325,10 +325,10 @@ const styles = {
     padding: '8px 16px',
     borderRadius: '7px',
     border: 'none',
-    fontWeight: '500',
+    fontWeight: '600',
     fontSize: '0.85rem',
     cursor: 'pointer',
-    transition: 'all 0.2s ease',
+    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
   },
   errorBox: {
     display: 'flex',
@@ -336,21 +336,21 @@ const styles = {
     gap: '10px',
     padding: '12px 16px',
     borderRadius: '10px',
-    background: 'rgba(239, 68, 68, 0.08)',
+    background: 'rgba(239, 68, 68, 0.04)',
     border: '1px solid rgba(239, 68, 68, 0.15)',
   },
   errorText: {
     fontSize: '0.85rem',
-    color: '#f87171',
-    fontWeight: '500',
+    color: '#dc2626',
+    fontWeight: '600',
   },
   dropzone: {
     border: '2px dashed var(--glass-border)',
-    borderRadius: '12px',
+    borderRadius: '14px',
     padding: '40px 20px',
     textAlign: 'center',
     cursor: 'pointer',
-    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
@@ -365,22 +365,22 @@ const styles = {
   promptSub: {
     fontSize: '0.78rem',
     color: 'var(--text-muted)',
-    marginTop: '2px',
+    marginTop: '4px',
   },
   fileSelected: {
     display: 'flex',
     alignItems: 'center',
     gap: '16px',
     padding: '16px 20px',
-    background: 'rgba(255,255,255,0.02)',
+    background: 'var(--bg-secondary)',
     border: '1px solid var(--glass-border)',
-    borderRadius: '10px',
+    borderRadius: '12px',
     width: '100%',
     maxWidth: '460px',
   },
   fileIconContainer: {
     padding: '10px',
-    background: 'rgba(16, 185, 129, 0.1)',
+    background: 'hsla(145, 65%, 40%, 0.08)',
     borderRadius: '8px',
   },
   fileInfo: {
@@ -390,7 +390,7 @@ const styles = {
   },
   fileName: {
     fontSize: '0.9rem',
-    fontWeight: '600',
+    fontWeight: '700',
     color: 'var(--text-primary)',
     whiteSpace: 'nowrap',
     textOverflow: 'ellipsis',
@@ -424,12 +424,12 @@ const styles = {
   },
   jdTitle: {
     fontSize: '0.95rem',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   submitBtn: {
     padding: '14px',
     fontSize: '1rem',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   overlay: {
     position: 'absolute',
@@ -437,8 +437,8 @@ const styles = {
     left: 0,
     right: 0,
     bottom: 0,
-    background: 'rgba(5, 5, 10, 0.6)',
-    backdropFilter: 'blur(4px)',
+    background: 'rgba(248, 250, 252, 0.75)',
+    backdropFilter: 'blur(8px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -456,7 +456,7 @@ const styles = {
   loaderText: {
     fontSize: '0.8rem',
     color: 'var(--text-secondary)',
-    lineHeight: '1.5',
+    lineHeight: '1.55',
     marginBottom: '16px',
   },
   progressBg: {
@@ -469,7 +469,7 @@ const styles = {
   },
   progressFill: {
     height: '100%',
-    background: 'linear-gradient(90deg, var(--color-purple), var(--color-cyan))',
+    background: 'linear-gradient(90deg, var(--color-primary), var(--color-secondary))',
     transition: 'width 0.15s ease-out',
   }
 };
