@@ -31,6 +31,7 @@
   --bg-primary: #f8fafc;     /* Ice Blue/Slate Off-white */
   --bg-secondary: #ffffff;   /* Pure white cards */
   --bg-tertiary: #f1f5f9;    /* Clean slate block contrast */
+  --overlay-bg: rgba(248, 250, 252, 0.85);
   
   /* Frosted Glassmorphism Layering */
   --glass-bg: rgba(255, 255, 255, 0.75);
@@ -77,6 +78,7 @@
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
   --shadow-glow: 0 0 35px hsla(var(--primary-hue), 84%, 54%, 0.2);
   --shadow-glow-secondary: 0 0 35px hsla(var(--secondary-hue), 90%, 45%, 0.15);
+  --overlay-bg: rgba(7, 10, 19, 0.85);
 }
 
 /* Global Reset & Base Elements */
@@ -92,10 +94,10 @@
 body {
   background-color: var(--bg-primary);
   background-image: 
-    radial-gradient(at 0% 0%, hsla(253, 100%, 97%, 1) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(190, 100%, 96%, 1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(343, 100%, 97%, 1) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, hsla(220, 100%, 96%, 1) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, hsla(330, 100%, 96%, 1) 0px, transparent 60%),
+    radial-gradient(at 100% 0%, hsla(250, 100%, 96%, 1) 0px, transparent 60%),
+    radial-gradient(at 100% 100%, hsla(190, 100%, 95%, 1) 0px, transparent 60%),
+    radial-gradient(at 0% 100%, hsla(270, 100%, 96%, 1) 0px, transparent 60%);
   background-attachment: fixed;
   color: var(--text-primary);
   overflow-x: hidden;
@@ -105,11 +107,12 @@ body {
 }
 
 [data-theme="dark"] body {
+  background-color: #070913;
   background-image: 
-    radial-gradient(at 0% 0%, hsla(253, 80%, 8%, 1) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(190, 80%, 7%, 1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(343, 80%, 8%, 1) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, hsla(220, 80%, 7%, 1) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, hsla(330, 95%, 45%, 0.16) 0px, transparent 60%),
+    radial-gradient(at 100% 0%, hsla(250, 95%, 50%, 0.20) 0px, transparent 60%),
+    radial-gradient(at 100% 100%, hsla(190, 95%, 45%, 0.16) 0px, transparent 60%),
+    radial-gradient(at 0% 100%, hsla(270, 95%, 50%, 0.20) 0px, transparent 60%);
 }
 
 /* Futuristic Grid Background Pattern overlay */

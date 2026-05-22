@@ -212,7 +212,7 @@ const styles = {
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(248, 250, 252, 0.85)',
+    backgroundColor: 'var(--overlay-bg)',
     backdropFilter: 'blur(12px)',
     display: 'flex',
     alignItems: 'center',

@@ -437,7 +437,7 @@ const styles = {
     left: 0,
     right: 0,
     bottom: 0,
-    background: 'rgba(248, 250, 252, 0.75)',
+    background: 'var(--overlay-bg)',
     backdropFilter: 'blur(8px)',
     display: 'flex',
     alignItems: 'center',
