@@ -121,8 +121,8 @@ export default function App() {
         if (analysisResults) {
           return (
             <AnalysisResults 
-              results={analysisResults} 
-              onReupload={() => setAnalysisResults(null)} 
+              analysisData={analysisResults} 
+              onBack={() => setAnalysisResults(null)} 
             />
           );
         }
